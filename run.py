@@ -113,8 +113,10 @@ def main():
         web_server.start_server()
         
     elif args.action == "dashboard":
-        logger.info("Starting Streamlit Dashboard on http://localhost:8501/...")
-        cmd = [sys.executable, "-m", "streamlit", "run", "src/streamlit_app.py", "--server.port", "8501"]
+        import os
+        port = os.getenv("PORT", "8501")
+        logger.info(f"Starting Streamlit Dashboard on port {port}...")
+        cmd = [sys.executable, "-m", "streamlit", "run", "src/streamlit_app.py", "--server.port", port, "--server.address", "0.0.0.0"]
         try:
             subprocess.run(cmd, check=True)
         except KeyboardInterrupt:
