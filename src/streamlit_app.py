@@ -80,7 +80,7 @@ st.markdown("""
         border-left-color: #ef4444;
     }
 </style>
-""", unsafe_allow_safe_html=True)
+""", unsafe_allow_html=True)
 
 # Helper function to trigger the marketing automation pipeline
 def run_full_pipeline(niche):
@@ -125,7 +125,7 @@ st.markdown("""
         <p style="margin:0; color:#cbd5e1; font-size:16px;">Enterprise AI Automation Suite for CrowdWisdomTrading.com</p>
     </div>
 </div>
-""", unsafe_allow_safe_html=True)
+""", unsafe_allow_html=True)
 
 # Sidebar controls
 st.sidebar.title("Agent Command Center")
