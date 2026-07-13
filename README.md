@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CrowdWisdomTrading Video Ads Agent
 
 An autonomous multi-agent marketing system built on **Hermes Agent Framework** principles. The team collaborates to generate video ads for **CrowdWisdomTrading.com** by scraping active competitor ads, extracting core user pains, writing high-conversion scripts, and rendering premium MP4 video ads.
@@ -125,3 +126,6 @@ docker compose logs -f telegram_bot
 - **Streamlit Dashboard**: Served at `http://localhost:8501`.
 - **Durable Storage**: Databases and rendered videos are persisted inside `./data` and `./output` directories mapped as volumes on the host system.
 
+=======
+# crowd_wisdom_ads_agent
+>>>>>>> 19fa848c8fd736933a633b88ba0f4585f17a4318
