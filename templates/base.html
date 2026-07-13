@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CrowdWisdomTrading Ad</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Add some specific visual state overrides depending on scene query */
+        .visual-element {
+            display: none;
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+        .active-visual {
+            display: flex !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow top-right"></div>
+    <div class="bg-glow bottom-left"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-wrapper">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                </div>
+                <div class="logo-text">CrowdWisdom</div>
+            </div>
+            <div class="badge" id="ad-badge">TRADING EDGE</div>
+        </div>
+
+        <!-- Main Card Section -->
+        <div class="scene-viewport">
+            <div class="card fade-in">
+                <div class="card-title" id="card-title">Stop Trading Alone</div>
+                
+                <div class="card-visual">
+                    <!-- Visual Type 1: Stressed Trader / Red Screens (Pain) -->
+                    <div id="visual-pain" class="visual-element active-visual">
+                        <div class="chart-container">
+                            <div class="candles-row">
+                                <div class="candle bearish" style="height: 150px;"></div>
+                                <div class="candle bearish" style="height: 190px;"></div>
+                                <div class="candle bearish" style="height: 240px;"></div>
+                            </div>
+                            <div class="sentiment-meter" style="border-color: #ef4444;">
+                                <span class="sentiment-label" style="color: #f87171;">Community Sentiment</span>
+                                <span class="sentiment-value" style="color: #ef4444; text-shadow: 0 0 15px rgba(239,68,68,0.4);">92% BEARISH</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Type 2: Sentiment Meter (Consensus/AI Data) -->
+                    <div id="visual-data" class="visual-element">
+                        <div class="chart-container">
+                            <div class="candles-row" style="border-bottom: 2px solid rgba(0, 255, 135, 0.2);">
+                                <div class="candle bearish" style="height: 80px;"></div>
+                                <div class="candle bullish" style="height: 160px;"></div>
+                                <div class="candle bullish" style="height: 250px;"></div>
+                            </div>
+                            <div class="sentiment-meter">
+                                <span class="sentiment-label">Community Consensus</span>
+                                <span class="sentiment-value">87% BULLISH</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Type 3: Scorecard/Win-rate (Value/Benefit) -->
+                    <div id="visual-value" class="visual-element">
+                        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 40px; width: 100%; display: flex; flex-direction: column; gap: 30px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px;">
+                                <span style="font-size: 28px; font-weight: 600; color: #cbd5e1;">Average Win Rate</span>
+                                <span style="font-size: 48px; font-weight: 800; color: #00ff87;">74.2%</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 28px; font-weight: 600; color: #cbd5e1;">Avg. Account Drawdown</span>
+                                <span style="font-size: 48px; font-weight: 800; color: #60efff;">-4.8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtitles / Captions -->
+                <div class="caption-box">
+                    <p class="caption-text" id="caption-text">Are you tired of losing trades? Relying on single market indicators or news hype leaves you exposed.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <button class="cta-button" id="cta-btn">Join Free Trial</button>
+            <div class="website-url">crowdwisdomtrading.com</div>
+        </div>
+    </div>
+
+    <script>
+        // Get URL Query Parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const title = urlParams.get('title');
+        const caption = urlParams.get('caption');
+        const type = urlParams.get('type') || 'pain'; // pain, data, value
+        const cta = urlParams.get('cta') || 'Join Free Trial';
+        const badge = urlParams.get('badge') || 'TRADING EDGE';
+
+        // Update Text Contents
+        if (title) document.getElementById('card-title').innerText = title;
+        if (caption) document.getElementById('caption-text').innerText = caption;
+        if (cta) document.getElementById('cta-btn').innerText = cta;
+        if (badge) document.getElementById('ad-badge').innerText = badge;
+
+        // Toggle Visuals
+        document.querySelectorAll('.visual-element').forEach(el => el.classList.remove('active-visual'));
+        if (type === 'pain') {
+            document.getElementById('visual-pain').classList.add('active-visual');
+        } else if (type === 'data') {
+            document.getElementById('visual-data').classList.add('active-visual');
+        } else if (type === 'value') {
+            document.getElementById('visual-value').classList.add('active-visual');
+        }
+    </script>
+</body>
+</html>

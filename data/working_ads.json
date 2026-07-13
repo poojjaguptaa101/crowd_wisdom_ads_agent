@@ -1,0 +1,26 @@
+[
+    {
+        "id": "mock_ad_1",
+        "ad_text": "Stop trading blindly. 90% of retail traders lose money because they follow the wrong signals. CrowdWisdom aggregates predictions from 10,000+ verified traders using AI. See where the smart money is moving in real-time. Start your free trial today!",
+        "ad_creation_time": "2026-06-15T12:00:00Z",
+        "active": true,
+        "page_name": "SmartTrader Pro",
+        "ad_creative_link": "https://facebook.com/ads/library/mock_ad_1"
+    },
+    {
+        "id": "mock_ad_2",
+        "ad_text": "Is the market going up or down? Don't rely on single gut feelings. Our collective intelligence indicator compiles sentiment from thousands of top-performing traders to give you highly accurate buy/sell ranges. No repaint, 100% data-driven.",
+        "ad_creation_time": "2026-06-20T08:30:00Z",
+        "active": true,
+        "page_name": "MarketConsensus AI",
+        "ad_creative_link": "https://facebook.com/ads/library/mock_ad_2"
+    },
+    {
+        "id": "mock_ad_3",
+        "ad_text": "Tired of missing the big moves? Get access to aggregated trading predictions. Our community-sourced algorithm weights predictions by historical accuracy. Confirm your bias with crowdsourced data before pulling the trigger.",
+        "ad_creation_time": "2026-06-25T14:15:00Z",
+        "active": true,
+        "page_name": "Forex Signal Network",
+        "ad_creative_link": "https://facebook.com/ads/library/mock_ad_3"
+    }
+]

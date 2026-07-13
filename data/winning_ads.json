@@ -1,0 +1,23 @@
+[
+    {
+        "ad_id": "comp_ad_1",
+        "ad_text": "Struggling to make consistent profits trading? Most traders lose money following hype. Switch to data-driven community consensus. Verify trade setups with 10,000+ top traders.",
+        "advertiser": "TradingEdge AI",
+        "scraped_at": "2026-07-13T14:57:25.466079",
+        "engagement_score": 85.0
+    },
+    {
+        "ad_id": "comp_ad_2",
+        "ad_text": "Verify your trading ideas before pulling the trigger. Stop trading blindly on emotions. Get instant buy/sell ranges compiled from verified collective intelligence.",
+        "advertiser": "ConsensusAlerts",
+        "scraped_at": "2026-07-13T14:57:25.473107",
+        "engagement_score": 80.0
+    },
+    {
+        "ad_id": "comp_ad_3",
+        "ad_text": "News noise causing bad entries? Cut through the clutter. Get weighted accuracy metrics from top market analysts today.",
+        "advertiser": "SignalVerify",
+        "scraped_at": "2026-07-13T14:57:25.479051",
+        "engagement_score": 50.0
+    }
+]

@@ -1,0 +1,26 @@
+{
+    "pain_points": [
+        "Losing money by following fake gurus and bad signals",
+        "Trading in isolation without market sentiment overview",
+        "Information overload and noise from news and forums"
+    ],
+    "winning_hooks": [
+        "Stop trading blindly and starting leveraging collective data",
+        "90% of retail traders lose money. Here is why you don't have to.",
+        "Verify your trading ideas with the consensus of 10,000+ top traders"
+    ],
+    "core_marketing_angles": [
+        "Aggregated collective sentiment is a powerful trading edge",
+        "AI filtering of community forecasts to find high-probability setups",
+        "Data-backed verification to trade with higher confidence"
+    ],
+    "recommended_concepts": [
+        {
+            "name": "The Sentiment Edge",
+            "target_audience": "Retail traders looking for a statistical advantage",
+            "pain_addressed": "Trading against the trend or smart money",
+            "proposed_hook": "How 10,000 traders' consensus can predict the next stock move",
+            "structure": "Hook -> Describe the struggle of trading alone -> Introduce CrowdWisdom consensus indicator -> Show backtested results -> Call to action"
+        }
+    ]
+}

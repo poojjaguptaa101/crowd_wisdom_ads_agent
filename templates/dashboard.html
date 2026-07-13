@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hermes Agent Team Control Center</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        /* Specific Styles for Dashboard */
+        body {
+            width: 100%;
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto;
+            padding: 40px 80px;
+            display: block;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            margin-top: 40px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .panel-card {
+            background: rgba(18, 18, 28, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            backdrop-filter: blur(15px);
+            margin-bottom: 40px;
+        }
+
+        .panel-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Kanban Column Styles */
+        .kanban-board {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .kanban-col {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .col-header {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a5b4fc;
+        }
+
+        .task-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff87;
+            box-shadow: 0 10px 20px rgba(0, 255, 135, 0.15);
+        }
+
+        .task-id {
+            font-size: 14px;
+            color: #60efff;
+            font-weight: 600;
+        }
+
+        .task-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 5px 0 10px 0;
+        }
+
+        .task-agent {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .task-desc {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        .task-logs {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        /* Controls & Form Elements */
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            color: #09090e;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 255, 135, 0.3);
+        }
+
+        .input-text {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            color: #fff;
+            font-size: 16px;
+            width: 100%;
+            margin-bottom: 20px;
+            font-family: inherit;
+        }
+
+        .input-text:focus {
+            outline: none;
+            border-color: #60efff;
+        }
+
+        /* Script Viewers */
+        .script-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .script-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .script-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .script-type {
+            font-size: 16px;
+            font-weight: 700;
+            color: #60efff;
+        }
+
+        /* Video Player Wrapper */
+        .video-wrapper {
+            width: 100%;
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow top-right"></div>
+    <div class="bg-glow bottom-left"></div>
+
+    <div style="z-index: 2; position: relative; display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+        <div class="logo-wrapper">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+            </div>
+            <div>
+                <h1 style="font-size: 36px; font-weight: 800;">Hermes Control Center</h1>
+                <p style="color: #cbd5e1; font-size: 16px;">Autonomous Video Ads Creator for CrowdWisdomTrading</p>
+            </div>
+        </div>
+        <div style="display: flex; gap: 20px;">
+            <div class="badge" style="border-color: #00ff87; color: #00ff87;">Active</div>
+            <button class="badge" onclick="resetBoard()" style="cursor: pointer;">Reset Board</button>
+        </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="dashboard-grid">
+        
+        <!-- Left Side: Kanban Board & Scripts -->
+        <div>
+            <!-- Kanban Board Panel -->
+            <div class="panel-card">
+                <div class="panel-title">Operational Kanban Board</div>
+                <div class="kanban-board">
+                    <div class="kanban-col" id="col-backlog">
+                        <div class="col-header">Backlog</div>
+                        <div class="column-content"></div>
+                    </div>
+                    <div class="kanban-col" id="col-progress">
+                        <div class="col-header">In Progress</div>
+                        <div class="column-content"></div>
+                    </div>
+                    <div class="kanban-col" id="col-done">
+                        <div class="col-header">Done</div>
+                        <div class="column-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scripts Panel -->
+            <div class="panel-card">
+                <div class="panel-title">Generated Ad Scripts</div>
+                <div class="script-list" id="script-list-container">
+                    <p style="color: #94a3b8;">No scripts generated yet. Run the pipeline to write script variations.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Controls & Video Output -->
+        <div>
+            <!-- Controls Panel -->
+            <div class="panel-card">
+                <div class="panel-title">Agent Controls</div>
+                <label style="display: block; margin-bottom: 10px; font-weight: 600; color: #cbd5e1;">Niche / Search Term</label>
+                <input type="text" id="niche-input" class="input-text" value="trading signals">
+                
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <button class="btn-primary" onclick="triggerScrape()">1. Trigger Ads Scrape & Analysis</button>
+                    <button class="btn-primary" onclick="triggerScripts()" style="background: linear-gradient(135deg, #a5b4fc 0%, #60efff 100%);">2. Generate Ad Scripts</button>
+                    <button class="btn-primary" onclick="triggerRender(0)" style="background: linear-gradient(135deg, #00ff87 0%, #a5b4fc 100%);">3. Compile & Render Video Ad</button>
+                </div>
+            </div>
+
+            <!-- Video Preview Panel -->
+            <div class="panel-card">
+                <div class="panel-title">Rendered Video Ad Output</div>
+                <div class="video-wrapper">
+                    <video id="ad-video-player" controls>
+                        <source src="/output/dry_run_ad.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <p style="font-size: 14px; color: #94a3b8; margin-top: 15px; text-align: center;">
+                    Serving compiled output from `output/dry_run_ad.mp4`.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        async function fetchKanban() {
+            try {
+                const res = await fetch('/api/kanban');
+                const tasks = await res.json();
+                
+                // Clear columns
+                document.querySelector('#col-backlog .column-content').innerHTML = '';
+                document.querySelector('#col-progress .column-content').innerHTML = '';
+                document.querySelector('#col-done .column-content').innerHTML = '';
+                
+                tasks.forEach(t => {
+                    const comments = JSON.parse(t.comments || '[]');
+                    let commentsHtml = '';
+                    if (comments.length > 0) {
+                        commentsHtml = `<div class="task-logs"><strong>Logs:</strong><br>${comments.map(c => `• ${c.text}`).join('<br>')}</div>`;
+                    }
+                    
+                    const card = `
+                        <div class="task-card">
+                            <div class="task-id">Task #${t.id}</div>
+                            <div class="task-title">${t.title}</div>
+                            <div class="task-agent">${t.assigned_to}</div>
+                            <div class="task-desc">${t.description || ''}</div>
+                            ${commentsHtml}
+                        </div>
+                    `;
+                    
+                    if (t.status === 'Backlog') {
+                        document.querySelector('#col-backlog .column-content').insertAdjacentHTML('beforeend', card);
+                    } else if (t.status === 'In Progress') {
+                        document.querySelector('#col-progress .column-content').insertAdjacentHTML('beforeend', card);
+                    } else if (t.status === 'Done') {
+                        document.querySelector('#col-done .column-content').insertAdjacentHTML('beforeend', card);
+                    }
+                });
+            } catch (err) {
+                console.error("Error fetching kanban:", err);
+            }
+        }
+
+        async function fetchScripts() {
+            try {
+                const res = await fetch('/api/scripts');
+                if (res.status === 404) return;
+                const scripts = await res.json();
+                
+                const container = document.getElementById('script-list-container');
+                container.innerHTML = '';
+                
+                scripts.forEach((s, idx) => {
+                    const scenesHtml = s.scenes.map(sc => `
+                        <div style="font-size: 14px; margin-top: 10px; padding-left: 10px; border-left: 2px solid rgba(255,255,255,0.1);">
+                            <strong>Scene ${sc.scene_num} (${sc.duration}s):</strong> ${sc.voiceover}
+                        </div>
+                    `).join('');
+                    
+                    const item = `
+                        <div class="script-item">
+                            <div class="script-header">
+                                <span class="script-type">${s.type} ad</span>
+                                <button class="badge" onclick="triggerRender(${idx})" style="cursor: pointer; background: rgba(0, 255, 135, 0.1); color: #00ff87; border-color: #00ff87;">Render this</button>
+                            </div>
+                            <div style="font-size: 20px; font-weight: 700; margin-bottom: 10px;">${s.title}</div>
+                            <div style="font-size: 14px; color: #cbd5e1; margin-bottom: 10px;"><em>Hook:</em> "${s.hook}"</div>
+                            ${scenesHtml}
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', item);
+                });
+            } catch (err) {
+                console.log("Error loading scripts:", err);
+            }
+        }
+
+        async function triggerScrape() {
+            const niche = document.getElementById('niche-input').value;
+            alert(`Triggering Apify Meta Ads scraper for niche: "${niche}"...`);
+            const res = await fetch(`/api/scrape?query=${encodeURIComponent(niche)}`, { method: 'POST' });
+            await fetchKanban();
+        }
+
+        async function triggerScripts() {
+            alert("Triggering Script Agent to generate scripts...");
+            const res = await fetch('/api/scripts', { method: 'POST' });
+            await fetchKanban();
+            await fetchScripts();
+        }
+
+        async function triggerRender(idx) {
+            alert(`Triggering Video Agent to render script index ${idx}...`);
+            const res = await fetch(`/api/render?index=${idx}`, { method: 'POST' });
+            await fetchKanban();
+            // Reload video player
+            const video = document.getElementById('ad-video-player');
+            video.src = `/output/crowd_wisdom_ad_${idx}.mp4`;
+            video.load();
+            video.play();
+        }
+
+        async function resetBoard() {
+            if (confirm("Reset the Kanban board?")) {
+                await fetch('/api/reset', { method: 'POST' });
+                await fetchKanban();
+            }
+        }
+
+        // Live Poll every 3 seconds
+        setInterval(fetchKanban, 3000);
+        
+        // Initial load
+        fetchKanban();
+        fetchScripts();
+    </script>
+</body>
+</html>

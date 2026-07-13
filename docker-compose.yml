@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  dashboard:
+    build: .
+    container_name: hermes_dashboard
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    command: python run.py dashboard
+    restart: unless-stopped
+
+  telegram_bot:
+    build: .
+    container_name: hermes_telegram_bot
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    command: python run.py bot
+    restart: always
+    depends_on:
+      - dashboard
